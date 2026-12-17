@@ -1,0 +1,44 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OURTUBE — tiny test</title>
+<style>body{margin:0;background:#070b1a;color:#eef2ff;font-family:system-ui,sans-serif}main{max-width:900px;margin:auto;padding:20px}
+h1{letter-spacing:.04em}.neon{color:#35c8ff;text-shadow:0 0 18px #35c8ff}.red{color:#ff3b57;text-shadow:0 0 18px #ff3b57}
+input,button,textarea{font:inherit;padding:10px;border-radius:10px;border:1px solid #355;background:#101936;color:#fff}
+textarea{width:100%;box-sizing:border-box;min-height:64px}
+button{background:#ff3b57;border:0;font-weight:700;cursor:pointer;margin:4px 4px 4px 0}button.ghost{background:#1b2a5e}
+button.on{background:#35c8ff;color:#04101f}
+.comment{border-top:1px solid #24356e;padding:8px 0}.comment p{margin:4px 0}
+.card{background:#0d1530;border:1px solid #24356e;border-radius:16px;padding:16px;margin:14px 0}
+video{width:100%;border-radius:12px;background:#000}.muted{color:#aab6dd}label{display:block;margin:10px 0}
+.warn{border-color:#ff3b57}</style></head>
+<body><main>
+<h1><span class="neon">OUR</span><span class="red">TUBE</span> tiny test</h1>
+<p class="muted">Invite-only test. No bs ads. Free while we test.</p>
+<section class="card warn" id="setupCard" hidden><h2>Not hooked up yet</h2>
+<p class="muted">The Supabase project keys are not in <code>config.js</code> yet, so accounts and videos cannot load. See <code>SETUP-PLAIN.md</code>.</p></section>
+
+<section class="card" id="authCard"><h2>Account</h2>
+<div id="loggedOut">
+<label>Name <input id="name" autocomplete="name"></label>
+<label>Email <input id="email" type="email" autocomplete="email"></label>
+<label>Password (8+ characters) <input id="password" type="password" autocomplete="current-password"></label>
+<label><input id="adult" type="checkbox"> I am 18 or older.</label>
+<button id="signup">Sign up</button><button id="login" class="ghost">Log in</button> <span id="authMsg"></span>
+</div>
+<div id="loggedIn" hidden><p id="who"></p>
+<button id="logout" class="ghost">Log out</button>
+<button id="deleteAccount" class="ghost">Delete my videos + profile</button>
+<div id="blocks"></div></div>
+</section>
+
+<section class="card"><h2>Upload</h2>
+<label>Title <input id="title" placeholder="My video"></label>
+<label>Video file (MP4/WebM/MOV, max 50 MB) <input id="file" type="file" accept="video/mp4,video/webm,video/quicktime,.m4v"></label>
+<label><input id="ok" type="checkbox"> I own this video or have rights to post it.</label>
+<button id="up">Upload</button> <span id="msg"></span></section>
+
+<section><h2>Videos</h2><div id="list"></div></section>
+</main>
+<script src="config.js"></script>
+<script type="module" src="app.js"></script>
+</body></html>

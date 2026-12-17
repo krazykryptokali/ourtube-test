@@ -1,0 +1,30 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>OURTUBE — moderation (Luis only)</title>
+<style>body{margin:0;background:#070b1a;color:#eef2ff;font-family:system-ui,sans-serif}main{max-width:900px;margin:auto;padding:20px}
+h1{letter-spacing:.04em}.neon{color:#35c8ff}.red{color:#ff3b57}
+input,button{font:inherit;padding:10px;border-radius:10px;border:1px solid #355;background:#101936;color:#fff}
+button{background:#ff3b57;border:0;font-weight:700;cursor:pointer;margin:4px 4px 4px 0}button.ghost{background:#1b2a5e}
+.card{background:#0d1530;border:1px solid #24356e;border-radius:16px;padding:16px;margin:14px 0}
+video{width:100%;border-radius:12px;background:#000}.muted{color:#aab6dd}label{display:block;margin:10px 0}</style></head>
+<body><main>
+<h1><span class="neon">OUR</span><span class="red">TUBE</span> moderation</h1>
+<p class="muted">Luis only. Sign in with the same account you use in the app.
+If your account is not marked moderator in Supabase, this page shows nothing —
+that is the lock working, not a bug. See MODERATION-PLAIN.md.</p>
+<section class="card" id="setupCard" hidden><h2>Not hooked up yet</h2>
+<p class="muted">Supabase keys are not in <code>config.js</code> yet, or
+<code>supabase/moderation.sql</code> has not been run. Nothing to moderate
+until the tiny test is online.</p></section>
+<section class="card">
+<label>Email <input id="email" type="email" autocomplete="email"></label>
+<label>Password <input id="password" type="password" autocomplete="current-password"></label>
+<button id="login">Log in</button><button id="logout" class="ghost">Log out</button>
+<button id="reload" class="ghost">Reload reports</button> <span id="msg"></span>
+</section>
+<section><h2>Open reports</h2><div id="list"><p class="muted">Log in first.</p></div></section>
+</main>
+<script src="config.js"></script>
+<script type="module" src="moderation.js"></script>
+</body></html>
